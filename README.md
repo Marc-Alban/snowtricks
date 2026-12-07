@@ -1,36 +1,66 @@
-# snowtricks
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/d90faa5591344e2e9299efda8da22c3a)](https://www.codacy.com/gh/Marc-Alban/snowtricks/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=Marc-Alban/snowtricks&amp;utm_campaign=Badge_Grade)
+# SnowTricks
 
+Site communautaire dédié au snowboard : les utilisateurs peuvent consulter les figures (tricks), en créer, les modifier, les supprimer, publier des photos et vidéos, et échanger en commentaires.
 
-SnowTricks
-Project 6 of OpenClassrooms "PHP/Symfony app developper" course.
+Projet 6 de la formation « Développeur d'application PHP/Symfony » d'OpenClassrooms.
 
-Description
+## 🛠 Technologies utilisées
 
-Jimmy Sweat is an ambitious snowboarding entrepreneur. Its objective is the creation of a collaborative site to promote this sport to the general public and help with figure learning (tricks).
+* **Framework :** Symfony 5.2
+* **Front :** Webpack Encore, Bootstrap 4, jQuery
+* **Base de données :** MySQL (Doctrine)
+* **PHP :** >= 7.4
 
-It wants to capitalize on content provided by Internet users in order to develop rich content that arouses the interest of users of the site. Subsequently, Jimmy wants to develop a business of connecting with snowboard brands thanks to the traffic that the content will have generated.
+## ⚙️ Installation
 
-For this project, we will focus on the technical creation of the site for Jimmy.
+Prérequis : PHP >= 7.4, Composer, Node.js/npm et MySQL.
 
+```bash
+git clone https://github.com/Marc-Alban/snowtricks.git
+cd snowtricks
+composer install
+cp .env.example .env
+```
 
-Symfony 5.1 / Bootstrap 4 project
-Installation
-1 - Git clone the project
+Dans `.env`, renseignez `DATABASE_URL` avec vos accès MySQL, puis créez la base et le schéma :
 
-2 - Install libraries
-       -composer install
-    
-3 - Create database
+```bash
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate
+```
 
-a) Update DATABASE_URL .env file with your database configuration.
-            DATABASE_URL=mysql://db_user:db_password@127.0.0.1:3306/db_name
-        
-b) Create database:
-            php bin/console doctrine:database:create
-        
-c) Create database structure:
-            php bin/console make:migration
-        
-d) Insert fictive data (optional)
-            php bin/console doctrine:fixtures:load
+Chargez les données de démonstration :
+
+```bash
+php bin/console doctrine:fixtures:load
+```
+
+Compilez les assets front :
+
+```bash
+npm install
+npm run build
+```
+
+## ▶️ Lancement
+
+```bash
+symfony serve -d
+```
+
+ou, sans le client Symfony :
+
+```bash
+php -S localhost:8000 -t public/
+```
+
+Le site est disponible sur `http://localhost:8000`.
+
+## 👤 Compte de démonstration
+
+Les fixtures créent un compte administrateur : **toto@live.fr** (mot de passe hashé défini dans `src/DataFixtures/ORM/UserFixtures.php`).
+
+## ✅ Qualité
+
+* Analyse statique : `vendor/bin/phpstan analyse`
+* Style de code : `.php_cs.dist` (php-cs-fixer)
