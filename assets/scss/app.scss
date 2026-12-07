@@ -272,7 +272,7 @@ footer {
   }
   .navbarBottom {
     position: fixed;
-    bottom: -20px;
+    bottom: 0;
     width: 100%;
     z-index: 1;
     display: flex !important;
@@ -312,4 +312,53 @@ footer {
       color: white;
     }
   }
+}
+
+/* Layout polish: unified accent, visible focus states, consistent spacing */
+
+:root {
+  --st-accent: #5eb5e0;
+  --st-accent-dark: #4394bd;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+}
+
+a,
+.btn,
+.form-control,
+select,
+textarea {
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--st-accent-dark);
+  outline-offset: 2px;
+}
+
+.form-control:focus {
+  border-color: var(--st-accent);
+  box-shadow: 0 0 0 0.2rem rgba(94, 181, 224, 0.25);
+}
+
+.form-control {
+  border-color: #ced4da;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.alert {
+  border-radius: 0.25rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
 }
