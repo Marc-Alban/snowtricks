@@ -21,20 +21,20 @@
                     {% if image.starImage == true %}
                         {% set exist = true %}
                         <a href="{{ path('app_trick_show', {'slug': trick.slug}) }}">
-                            <img src="{{ asset('/images/figures/')~image.name }}" alt=""
+                            <img src="{{ asset('/images/figures/')~image.name }}" alt="{{ trick.name }}"
                                  class="img img-responsive article-img">
                         </a>
                     {% endif %}
                 {% endfor %}
                 {%  if exist == false and trick.images is not empty %}
                 <a href="{{ path('app_trick_show', {'slug': trick.slug}) }}">
-                    <img src="{{ asset('/images/figures/defaulttrick.png') }}" alt="image"
+                    <img src="{{ asset('/images/figures/defaulttrick.png') }}" alt="{{ trick.name }}"
                          class="img img-responsive article-img">
                 </a>
                 {% endif %}
                 {% if(trick.images is empty) %}
                     <a href="{{ path('app_trick_show', {'slug': trick.slug}) }}">
-                        <img src="{{ asset('/images/figures/defaulttrick.png') }}" alt="image"
+                        <img src="{{ asset('/images/figures/defaulttrick.png') }}" alt="{{ trick.name }}"
                              class="img img-responsive article-img">
                     </a>
                 {% endif %}

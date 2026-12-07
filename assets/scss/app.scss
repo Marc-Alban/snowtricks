@@ -128,7 +128,7 @@ form {
   width: 100%;
   max-height: 400px;
   height: 130px;
-  object-fit: contain;
+  object-fit: cover;
 }
 .editImageArticle {
   width: 100%;
@@ -361,4 +361,16 @@ label {
 .alert {
   border-radius: 0.25rem;
   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.trick-card-div .card {
+  height: 100%;
+}
+
+.trick-card-div .card:hover {
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.trick-card-div .card a:hover {
+  opacity: 0.85;
 }
